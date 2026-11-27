@@ -1,0 +1,1721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry | Syllogism | VPrep WV</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e8f0f7;
+    color: #1e293b;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #00000020;
+}
+
+header, footer {
+    background: linear-gradient(135deg,#14532d,#166534,#14532d);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    border: 6px solid #b91c1c;
+}
+
+header h1 { font-size: 36px; }
+header h2, footer h2 { color: #fde68a; }
+
+.decorations {
+    font-size: 32px;
+    letter-spacing: 5px;
+}
+
+.essential {
+    background: white;
+    color: #14532d;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+section {
+    padding: 25px;
+    border-left: 7px solid var(--accent);
+    background: var(--light);
+    margin-bottom: 5px;
+}
+
+.section-title {
+    background: var(--accent);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 0;
+}
+
+.blue { --accent:#1d4ed8; --light:#eff6ff; }
+.green { --accent:#15803d; --light:#f0fdf4; }
+.purple { --accent:#7e22ce; --light:#faf5ff; }
+.gold { --accent:#92400e; --light:#fffbeb; }
+.red { --accent:#b91c1c; --light:#fef2f2; }
+.orange { --accent:#c2410c; --light:#fff7ed; }
+.teal { --accent:#0f766e; --light:#f0fdfa; }
+.pink { --accent:#be185d; --light:#fdf2f8; }
+.indigo { --accent:#4338ca; --light:#eef2ff; }
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 16px 0;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent,#15803d);
+    box-shadow: 0 3px 8px #0000000d;
+}
+
+.card h3 {
+    color: var(--accent,#15803d);
+    margin-top: 0;
+}
+
+details {
+    margin-top: 15px;
+}
+
+summary {
+    background: var(--accent,#166534);
+    color: white;
+    padding: 13px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: filter .2s;
+}
+
+summary:hover {
+    filter: brightness(1.15);
+}
+
+details[open] summary {
+    background: #475569;
+}
+
+.answer {
+    background: #dcfce7;
+    border: 2px solid #86efac;
+    color: #14532d;
+    padding: 16px;
+    margin-top: 8px;
+    border-radius: 9px;
+}
+
+.answer p:first-child { margin-top: 0; }
+.answer p:last-child { margin-bottom: 0; }
+
+.notice {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.success {
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fee2e2;
+    border: 2px solid #dc2626;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.formula {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.p { color: #1d4ed8; }
+.q { color: #15803d; }
+.r { color: #7e22ce; }
+.s { color: #b91c1c; }
+
+.chain {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.chain span {
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.chain-blue { background:#dbeafe; color:#1e40af; }
+.chain-green { background:#dcfce7; color:#166534; }
+.chain-purple { background:#f3e8ff; color:#6b21a8; }
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th {
+    background: var(--accent,#166534);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+}
+
+tr:nth-child(even) { background: #f1f5f9; }
+tr:nth-child(odd) { background: white; }
+
+.proof th:first-child { background:#1d4ed8; }
+.proof th:last-child { background:#15803d; }
+.proof td:first-child { background:#eff6ff; }
+.proof td:last-child { background:#f0fdf4; }
+.proof td.blank { background:#fef3c7; }
+.proof td.correct { background:#bbf7d0; font-weight:bold; }
+
+.choice {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    background: #f1f5f9;
+    padding: 18px;
+}
+
+.nav a {
+    background: #166534;
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.nav a:hover { background:#b91c1c; }
+
+.top-button {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #166534;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    box-shadow: 0 3px 12px #00000030;
+}
+
+.center { text-align: center; }
+
+html { scroll-behavior: smooth; }
+
+@media(max-width:600px) {
+    body { padding: 0; }
+    section { padding: 15px; }
+    .card { padding: 14px; }
+    header h1 { font-size: 26px; }
+    .decorations { font-size: 23px; }
+    .formula { font-size: 20px; }
+    td, th { padding: 8px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none; }
+}
+</style>
+</head>
+
+<body id="top">
+<div class="container">
+
+<!-- CHRISTMAS HEADER -->
+
+<header>
+<div class="decorations">❄️ 🎄 📐 🐾 📐 🎄 ❄️</div>
+<h1>GEOMETRY: SYLLOGISM</h1>
+<h2>Module 2: Logic and Proofs</h2>
+<p>💙💛 Virtual Preparatory Academy of West Virginia 💛💙</p>
+<p>🐾 Geometry • Periods 1 &amp; 4 • 50 Minutes</p>
+
+<div class="essential">
+<h2 style="color:#14532d;">🎯 Essential Question</h2>
+<h2 style="color:#14532d;">What is a syllogism?</h2>
+</div>
+
+<p style="color:#fde68a;font-size:20px;">
+🎁 Give Yourself the Gift of Logical Thinking! 🎁
+</p>
+</header>
+
+<!-- NAVIGATION MENU -->
+
+<nav class="nav">
+<a href="#standards">🎯 Standards</a>
+<a href="#overview">📚 Overview</a>
+<a href="#materials">🧰 Materials</a>
+<a href="#warmup">🔔 Warm-Up</a>
+<a href="#ido">👨‍🏫 I DO</a>
+<a href="#wedo">🤝 WE DO</a>
+<a href="#youdo">✏️ YOU DO</a>
+<a href="#differentiation">🌈 Differentiation</a>
+<a href="#exit">🎟️ Exit Ticket</a>
+<a href="#assessment">📊 Assessment</a>
+</nav>
+
+<!-- SECTION 1 -->
+
+<section class="blue" id="standards">
+
+<h2 class="section-title">
+🟦 1. WV State Standards &amp; Learning Targets
+</h2>
+
+<h3>📚 Suggested Standards Alignment</h3>
+
+<ul>
+<li><strong>HSG-CO.C.9:</strong> Prove theorems about lines and angles.</li>
+<li><strong>MP2:</strong> Reason abstractly and quantitatively.</li>
+<li><strong>MP3:</strong> Construct viable arguments and critique the reasoning of others.</li>
+<li><strong>MP6:</strong> Attend to precision.</li>
+<li><strong>MP7:</strong> Look for and make use of structure.</li>
+</ul>
+
+<h3>🎯 Learning Objectives</h3>
+
+<p>Students will:</p>
+
+<ol>
+<li>Identify a syllogism.</li>
+<li>Validate a conclusion using a syllogism.</li>
+<li>Write a syllogism.</li>
+<li>Distinguish between the Law of Detachment and the Law of Syllogism.</li>
+<li>Determine whether a logical argument is valid.</li>
+</ol>
+
+<div class="card">
+<h3>⭐ I CAN Statements</h3>
+<p>✅ I CAN identify the hypothesis and conclusion of a conditional statement.</p>
+<p>✅ I CAN apply the Law of Detachment.</p>
+<p>✅ I CAN apply the Law of Syllogism.</p>
+<p>✅ I CAN determine whether a logical argument is valid.</p>
+<p>✅ I CAN write my own syllogism.</p>
+</div>
+
+<div class="success center">
+<h3>🏆 Success Criteria</h3>
+<strong>I will demonstrate mastery by correctly identifying, evaluating, and writing logical conclusions with at least 80% accuracy.</strong>
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="green" id="overview">
+
+<h2 class="section-title">
+🟩 2. Lesson Guide / Overview
+</h2>
+
+<h3>🎄 Making Logical Connections</h3>
+
+<p>A <strong>syllogism</strong> is a form of deductive reasoning in which a conclusion is reached using two premises.</p>
+
+<p>The <strong>Law of Syllogism</strong> connects two conditional statements to form a new logical conclusion.</p>
+
+<h3>🧠 Prior Knowledge / Skills Needed</h3>
+
+<ul>
+<li>Write conditional statements.</li>
+<li>Identify hypotheses and conclusions.</li>
+<li>Write converse statements.</li>
+<li>Write inverse statements.</li>
+<li>Write contrapositive statements.</li>
+<li>Write biconditional statements.</li>
+</ul>
+
+<h3>🔑 Key Vocabulary</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Vocabulary</th><th>Definition</th></tr>
+</thead>
+<tbody>
+<tr style="background:#dbeafe;">
+<td><strong>📌 Hypothesis</strong></td>
+<td>The if part of a conditional statement.</td>
+</tr>
+<tr style="background:#dcfce7;">
+<td><strong>🎯 Conclusion</strong></td>
+<td>The then part of a conditional statement.</td>
+</tr>
+<tr style="background:#fef3c7;">
+<td><strong>🔗 Conditional Statement</strong></td>
+<td>A statement written in if-then form.</td>
+</tr>
+<tr style="background:#f3e8ff;">
+<td><strong>🧠 Deductive Reasoning</strong></td>
+<td>Using accepted facts and logical rules to reach a conclusion.</td>
+</tr>
+<tr style="background:#e0f2fe;">
+<td><strong>🔓 Law of Detachment</strong></td>
+<td>If p → q and p is true, then q is true.</td>
+</tr>
+<tr style="background:#dcfce7;">
+<td><strong>🔗 Law of Syllogism</strong></td>
+<td>If p → q and q → r, then p → r.</td>
+</tr>
+<tr style="background:#fce7f3;">
+<td><strong>✅ Valid Argument</strong></td>
+<td>An argument whose conclusion logically follows from its premises.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>⏰ Instructional Schedule</h3>
+
+<table>
+<thead>
+<tr><th>Time</th><th>Activity</th></tr>
+</thead>
+<tbody>
+<tr style="background:#fef3c7;"><td>5 Minutes</td><td>🔔 Warm-Up / Bell Ringer</td></tr>
+<tr style="background:#fee2e2;"><td>12 Minutes</td><td>👨‍🏫 I DO – Direct Instruction</td></tr>
+<tr style="background:#ffedd5;"><td>13 Minutes</td><td>🤝 WE DO – Guided Practice</td></tr>
+<tr style="background:#ccfbf1;"><td>15 Minutes</td><td>✏️ YOU DO – Independent Practice</td></tr>
+<tr style="background:#dbeafe;"><td>5 Minutes</td><td>🎟️ Closure &amp; Exit Ticket</td></tr>
+<tr style="background:#166534;color:white;"><td><strong>50 Minutes</strong></td><td><strong>Total Instructional Time</strong></td></tr>
+</tbody>
+</table>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="purple" id="materials">
+
+<h2 class="section-title">
+🟪 3. Materials &amp; Resources
+</h2>
+
+<ul>
+<li>💻 MyAMPs Geometry – Syllogism Lesson</li>
+<li>📚 Canvas Geometry Course</li>
+<li>📝 Student Notebook or Digital Whiteboard</li>
+<li>🎨 Color-Coded Conditional Statements</li>
+<li>💬 Virtual Classroom Chat</li>
+<li>📊 Interactive Polls and Comprehension Checks</li>
+<li>🎟️ Exit Ticket</li>
+<li>🧮 Supplemental IXL or DeltaMath Practice</li>
+</ul>
+
+<h3>🌈 Logical Reasoning Reference Chart</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Given Information</th>
+<th>Valid Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#dbeafe;">
+<td><strong>🔵 Law of Detachment</strong></td>
+<td>p → q<br>p is true</td>
+<td><strong>q is true</strong></td>
+</tr>
+<tr style="background:#dcfce7;">
+<td><strong>🟢 Law of Syllogism</strong></td>
+<td>p → q<br>q → r</td>
+<td><strong>p → r</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>🎁 Remember!</h3>
+<p><strong class="p">Law of Detachment:</strong> Apply a conditional statement to a known fact.</p>
+<p><strong class="q">Law of Syllogism:</strong> Connect two conditional statements to create a new conditional statement.</p>
+</div>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="gold" id="warmup">
+
+<h2 class="section-title">
+🟨 4. Warm-Up / Bell Ringer
+</h2>
+
+<h3>🔔 Wake Up Your Mathematical Brain!</h3>
+<p>Try each question before opening the answer.</p>
+
+<div class="card green">
+<h3>🎄 Question 1</h3>
+<p>If a polygon is a triangle, then it has three sides.</p>
+<p><strong>Identify the hypothesis and conclusion.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<p><strong>✅ Hypothesis:</strong> A polygon is a triangle.</p>
+<p><strong>Conclusion:</strong> It has three sides.</p>
+<p>💡 The hypothesis follows the word if, and the conclusion follows the word then.</p>
+</div>
+</details>
+</div>
+
+<div class="card red">
+<h3>⛄ Question 2</h3>
+<p>If a figure is a square, then it has four sides.</p>
+<p><strong>Write the converse.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<p><strong>✅ If a figure has four sides, then it is a square.</strong></p>
+<p>💡 The converse switches the hypothesis and conclusion. This converse is false because not every four-sided figure is a square.</p>
+</div>
+</details>
+</div>
+
+<div class="card blue">
+<h3>🎁 Question 3</h3>
+<p>If an angle measures 90°, then it is a right angle.</p>
+<p><strong>Write the inverse.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<p><strong>✅ If an angle does not measure 90°, then it is not a right angle.</strong></p>
+<p>💡 The inverse negates both parts without switching them.</p>
+</div>
+</details>
+</div>
+
+<div class="card purple">
+<h3>❄️ Question 4</h3>
+<p>If a figure is a rectangle, then it has four sides.</p>
+<p><strong>Write the contrapositive.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<p><strong>✅ If a figure does not have four sides, then it is not a rectangle.</strong></p>
+<p>💡 The contrapositive switches and negates both parts of the original statement.</p>
+</div>
+</details>
+</div>
+
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="red" id="ido">
+
+<h2 class="section-title">
+🟥 5. I DO – Direct Instruction
+</h2>
+
+<h3>👨‍🏫 Teacher Modeling</h3>
+
+<div class="card blue">
+
+<h3>🔵 Part A: Law of Detachment</h3>
+
+<p>The Law of Detachment allows us to reach a conclusion when the hypothesis of a true conditional statement is satisfied.</p>
+
+<div class="formula">
+<div><span class="p">p</span> → <span class="q">q</span></div>
+<div>p is true.</div>
+<hr>
+<div class="q">∴ q is true.</div>
+</div>
+
+</div>
+
+<div class="card green">
+<h3>🎄 Example 1 – Christmas Reasoning</h3>
+
+<p><strong>Premise 1:</strong> If it is Christmas Day, then it is December 25.</p>
+<p><strong>Premise 2:</strong> Today is Christmas Day. (Assume this is true for the example.)</p>
+
+<div class="answer">
+<strong>🎯 Conclusion:</strong> Today is December 25.
+<p>✅ Law of Detachment</p>
+</div>
+</div>
+
+<div class="card blue">
+
+<h3>📐 Example 2 – Geometry</h3>
+
+<p><strong>Premise 1:</strong> If an angle measures 90°, then it is a right angle.</p>
+<p><strong>Premise 2:</strong> Angle A measures 90°.</p>
+
+<p class="q"><strong>Conclusion: Angle A is a right angle.</strong></p>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If an angle measures 90°, then it is a right angle.</td>
+<td>1. Definition of a right angle</td>
+</tr>
+<tr>
+<td>2. Angle A measures 90°.</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td><strong>3. Angle A is a right angle.</strong></td>
+<td class="correct">3. Law of Detachment</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<div class="card green">
+
+<h3>🟢 Part B: Law of Syllogism</h3>
+
+<p>The Law of Syllogism connects two conditional statements when the conclusion of the first statement matches the hypothesis of the second statement.</p>
+
+<div class="formula">
+<div><span class="p">p</span> → <span class="q">q</span></div>
+<div><span class="q">q</span> → <span class="r">r</span></div>
+<hr>
+<div>∴ <span class="p">p</span> → <span class="r">r</span></div>
+</div>
+
+<p class="center"><strong>🔗 Connect the matching middle statement!</strong></p>
+
+</div>
+
+<div class="card gold">
+
+<h3>🎁 Example 3 – Christmas Reasoning</h3>
+
+<p>Assume both premises are true for this gift-wrapping activity.</p>
+
+<p><strong>Premise 1:</strong> If a present is ready to give, then it is wrapped.</p>
+
+<p><strong>Premise 2:</strong> If a present is wrapped, then it is decorated with wrapping paper.</p>
+
+<div class="chain">
+<span class="chain-blue">Ready to Give</span>
+→
+<span class="chain-green">Wrapped</span>
+→
+<span class="chain-purple">Decorated</span>
+</div>
+
+<div class="answer">
+<p><strong>🎯 Conclusion:</strong> If a present is ready to give, then it is decorated with wrapping paper.</p>
+<p>✅ Law of Syllogism</p>
+</div>
+
+</div>
+
+<div class="card purple">
+
+<h3>📐 Example 4 – Geometry</h3>
+
+<p><strong>Premise 1:</strong> If a figure is a square, then it is a rectangle.</p>
+<p><strong>Premise 2:</strong> If a figure is a rectangle, then it is a parallelogram.</p>
+
+<div class="chain">
+<span class="chain-blue">Square</span>
+→
+<span class="chain-green">Rectangle</span>
+→
+<span class="chain-purple">Parallelogram</span>
+</div>
+
+<div class="formula">
+∴ <span class="p">Square</span> → <span class="r">Parallelogram</span>
+</div>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If a figure is a square, then it is a rectangle.</td>
+<td>1. Given</td>
+</tr>
+<tr>
+<td>2. If a figure is a rectangle, then it is a parallelogram.</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td><strong>3. If a figure is a square, then it is a parallelogram.</strong></td>
+<td class="correct">3. Law of Syllogism</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<div class="warning">
+
+<h3>🚨 Part C: Identifying Invalid Reasoning</h3>
+
+<p><strong>Premise 1:</strong> If a figure is a square, then it has four sides.</p>
+<p><strong>Premise 2:</strong> A figure has four sides.</p>
+<p><strong>Proposed Conclusion:</strong> The figure is a square.</p>
+
+<h3 style="color:#b91c1c;">❌ INVALID REASONING!</h3>
+
+<p>A four-sided figure could be a nonsquare rectangle, trapezoid, or another quadrilateral.</p>
+
+<p><strong>Knowing that the conclusion of a conditional is true does not automatically establish that its hypothesis is true.</strong></p>
+
+</div>
+
+<!-- I DO CHECKS -->
+
+<h3>💬 Check for Understanding</h3>
+
+<div class="card green">
+<h3>🎄 Question 1</h3>
+<p>Which law connects two conditional statements?</p>
+<details>
+<summary>🎁 Reveal Answer</summary>
+<div class="answer">
+<strong>✅ Law of Syllogism</strong>
+<p>It connects p → q and q → r to form p → r.</p>
+</div>
+</details>
+</div>
+
+<div class="card blue">
+<h3>🎁 Question 2</h3>
+<p>Which law uses a conditional statement and a known fact?</p>
+<details>
+<summary>🎁 Reveal Answer</summary>
+<div class="answer">
+<strong>✅ Law of Detachment</strong>
+<p>When p → q and p is true, q must be true.</p>
+</div>
+</details>
+</div>
+
+<div class="card red">
+<h3>⛄ Question 3</h3>
+<p>Can we automatically reverse a conditional statement?</p>
+<details>
+<summary>🎁 Reveal Answer</summary>
+<div class="answer">
+<strong>✅ No.</strong>
+<p>The converse of a true conditional statement is not necessarily true.</p>
+</div>
+</details>
+</div>
+
+<div class="card purple">
+<h3>❄️ Question 4</h3>
+<p>What must match when applying the Law of Syllogism?</p>
+<details>
+<summary>🎁 Reveal Answer</summary>
+<div class="answer">
+<strong>✅ The conclusion of the first statement must match the hypothesis of the second statement.</strong>
+<p>This is the middle link in the logical chain.</p>
+</div>
+</details>
+</div>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="orange" id="wedo">
+
+<h2 class="section-title">
+🟧 6. WE DO – Guided Practice
+</h2>
+
+<h3>🤝 Let's Work Together!</h3>
+
+<p>Participate using your microphone, classroom chat, polls, or digital whiteboard.</p>
+
+<div class="card green">
+<h3>🎄 Question 1 – Law of Detachment</h3>
+<p>If a polygon is a pentagon, then it has five sides.</p>
+<p>Polygon ABCDE is a pentagon.</p>
+<p><strong>What conclusion can we make?</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ Polygon ABCDE has five sides.</strong>
+<p>💡 Law of Detachment: The hypothesis is satisfied.</p>
+</div>
+</details>
+</div>
+
+<div class="card blue">
+<h3>🎁 Question 2 – Law of Syllogism</h3>
+<p>If a figure is a square, then it is a rhombus.</p>
+<p>If a figure is a rhombus, then it is a parallelogram.</p>
+<p><strong>Write a valid conclusion.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ If a figure is a square, then it is a parallelogram.</strong>
+<div class="chain">
+<span class="chain-blue">Square</span>
+→
+<span class="chain-green">Rhombus</span>
+→
+<span class="chain-purple">Parallelogram</span>
+</div>
+<p>💡 Law of Syllogism</p>
+</div>
+</details>
+</div>
+
+<div class="card purple">
+<h3>⛄ Question 3 – Complete the Logical Chain</h3>
+
+<p>If two angles with positive measures are complementary, then their positive measures add to 90°.</p>
+
+<p>If two positive angle measures add to 90°, then each angle measures less than 90°.</p>
+
+<p><strong>Conclusion:</strong> If two angles with positive measures are complementary, then __________.</p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ Each angle measures less than 90°.</strong>
+<p>💡 Both angles must be acute. This follows from the Law of Syllogism.</p>
+</div>
+</details>
+</div>
+
+<div class="card red">
+<h3>❄️ Question 4 – Valid or Invalid?</h3>
+
+<p>If a figure is a square, then all four sides are congruent.</p>
+<p>Figure ABCD has four congruent sides.</p>
+<p>Therefore, figure ABCD is a square.</p>
+
+<p><strong>Is this reasoning valid?</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>❌ Invalid.</strong>
+<p>💡 A nonsquare rhombus also has four congruent sides. The argument incorrectly reverses the conditional statement.</p>
+</div>
+</details>
+</div>
+
+<div class="card gold">
+
+<h3>⭐ Question 5 – Complete the Deductive Proof</h3>
+
+<p><strong class="p">📌 Given:</strong></p>
+
+<p>If an angle measures 45°, then it is acute.</p>
+<p>If an angle is acute, then it measures less than 90°.</p>
+
+<p><strong class="q">🎯 Prove:</strong> If an angle measures 45°, then it measures less than 90°.</p>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If an angle measures 45°, then it is acute.</td>
+<td>1. Given</td>
+</tr>
+<tr>
+<td>2. If an angle is acute, then it measures less than 90°.</td>
+<td class="blank">2. ❓ __________</td>
+</tr>
+<tr>
+<td>3. If an angle measures 45°, then it measures less than 90°.</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<details>
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+<div class="answer">
+
+<h3>✅ Completed Proof</h3>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If an angle measures 45°, then it is acute.</td>
+<td>1. Given</td>
+</tr>
+<tr>
+<td>2. If an angle is acute, then it measures less than 90°.</td>
+<td class="correct">2. Given</td>
+</tr>
+<tr>
+<td>3. If an angle measures 45°, then it measures less than 90°.</td>
+<td class="correct">3. Law of Syllogism</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>💡 The matching middle statement is that the angle is acute.</p>
+
+</div>
+</details>
+</div>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="teal" id="youdo">
+
+<h2 class="section-title">
+🟢 7. YOU DO – Independent Practice
+</h2>
+
+<h3>✏️ Show What You Know!</h3>
+
+<div class="notice">
+<strong>⚠️ Complete each question independently BEFORE clicking the answer button!</strong>
+</div>
+
+<div class="card green">
+
+<h3>🎄 Question 1 – Identify the Law</h3>
+
+<p>If a figure is a hexagon, then it has six sides.</p>
+<p>Figure ABCDEF is a hexagon.</p>
+<p>Therefore, figure ABCDEF has six sides.</p>
+
+<p><strong>Which law was used?</strong></p>
+
+<div class="choice">A. Law of Syllogism</div>
+<div class="choice">B. Law of Detachment</div>
+<div class="choice">C. Symmetric Property</div>
+<div class="choice">D. Reflexive Property</div>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ B. Law of Detachment</strong>
+<p>💡 The hypothesis is known to be true, so the conclusion follows.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🎁 Question 2 – Draw a Conclusion</h3>
+
+<p>If a figure is a rectangle, then it is a parallelogram.</p>
+<p>If a figure is a parallelogram, then its opposite sides are parallel.</p>
+
+<p><strong>Write a valid conclusion.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ If a figure is a rectangle, then its opposite sides are parallel.</strong>
+<p>💡 Law of Syllogism: Rectangle → Parallelogram → Opposite sides parallel.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 3 – Evaluate the Reasoning</h3>
+
+<p>If an animal is a dog, then it is a mammal.</p>
+<p>An animal is a mammal.</p>
+<p>Therefore, the animal is a dog.</p>
+
+<p><strong>Is this argument valid or invalid? Explain.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>❌ Invalid</strong>
+<p>💡 Not all mammals are dogs. A cat is a counterexample.</p>
+<p>The argument incorrectly assumes that the converse is true.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>❄️ Question 4 – Symbolic Reasoning</h3>
+
+<div class="formula">
+<div>p → q</div>
+<div>q → r</div>
+</div>
+
+<p><strong>Which conclusion is logically valid?</strong></p>
+
+<div class="choice">A. r → p</div>
+<div class="choice">B. q → p</div>
+<div class="choice">C. p → r</div>
+<div class="choice">D. r → q</div>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ C. p → r</strong>
+<div class="formula">
+<span class="p">p</span> →
+<span class="q">q</span> →
+<span class="r">r</span>
+</div>
+<p>💡 The Law of Syllogism connects the first hypothesis to the final conclusion.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card gold">
+
+<h3>🔔 Question 5 – Identify the Hypothesis and Conclusion</h3>
+
+<p>If a figure is a rhombus, then all four sides are congruent.</p>
+
+<p><strong>📌 Hypothesis:</strong> ____________________</p>
+<p><strong>🎯 Conclusion:</strong> ____________________</p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<p><strong>✅ Hypothesis:</strong> A figure is a rhombus.</p>
+<p><strong>Conclusion:</strong> All four sides are congruent.</p>
+<p>💡 IF identifies the hypothesis. THEN identifies the conclusion.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>🦌 Question 6 – Complete the Syllogism</h3>
+
+<p>If a figure is a square, then all four of its angles are right angles.</p>
+<p>If all four of a figure's angles are right angles, then each angle measures 90°.</p>
+
+<p><strong>Write a valid conclusion.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ If a figure is a square, then each angle measures 90°.</strong>
+<p>💡 The Law of Syllogism connects the two conditional statements.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card teal">
+
+<h3>🧤 Question 7 – Complete the Two-Column Proof</h3>
+
+<p><strong class="p">📌 Given:</strong></p>
+
+<p>If a triangle is equilateral, then it is equiangular.</p>
+<p>If a triangle is equiangular, then each interior angle measures 60°.</p>
+
+<p><strong class="q">🎯 Prove:</strong> If a triangle is equilateral, then each interior angle measures 60°.</p>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If a triangle is equilateral, then it is equiangular.</td>
+<td class="blank">1. ❓ __________</td>
+</tr>
+<tr>
+<td class="blank">2. ❓ ____________________</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td>3. If a triangle is equilateral, then each interior angle measures 60°.</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<details>
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+<div class="answer">
+
+<h3>✅ Completed Proof</h3>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If a triangle is equilateral, then it is equiangular.</td>
+<td class="correct">1. Given</td>
+</tr>
+<tr>
+<td class="correct">2. If a triangle is equiangular, then each interior angle measures 60°.</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td>3. If a triangle is equilateral, then each interior angle measures 60°.</td>
+<td class="correct">3. Law of Syllogism</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>💡 Equilateral → Equiangular → Each interior angle measures 60°.</p>
+
+</div>
+</details>
+
+</div>
+
+<div class="card pink">
+
+<h3>🛷 Question 8 – Write Your Own Syllogism</h3>
+
+<p>Create an original syllogism using two conditional statements.</p>
+
+<p style="background:#dbeafe;padding:12px;border-radius:8px;">
+<strong>🔵 Premise 1:</strong> ____________________
+</p>
+
+<p style="background:#dcfce7;padding:12px;border-radius:8px;">
+<strong>🟢 Premise 2:</strong> ____________________
+</p>
+
+<p style="background:#f3e8ff;padding:12px;border-radius:8px;">
+<strong>🟣 Conclusion:</strong> ____________________
+</p>
+
+<p style="background:#fef3c7;padding:12px;border-radius:8px;">
+<strong>⭐ Justification:</strong> ____________________
+</p>
+
+<details>
+<summary>🎁 Click to Reveal Sample Answer</summary>
+<div class="answer">
+
+<p><strong>🔵 Premise 1:</strong> If a whole number is divisible by 4, then it is divisible by 2.</p>
+
+<p><strong>🟢 Premise 2:</strong> If a whole number is divisible by 2, then it is even.</p>
+
+<p><strong>🟣 Conclusion:</strong> If a whole number is divisible by 4, then it is even.</p>
+
+<p><strong>⭐ Justification:</strong> Law of Syllogism.</p>
+
+<p>💡 Answers will vary. Make sure your premises connect logically and your conclusion follows.</p>
+
+</div>
+</details>
+
+</div>
+
+<!-- BONUS CHALLENGE -->
+
+<div class="card gold center">
+
+<h3>🌟 BONUS CHRISTMAS CHALLENGE 🌟</h3>
+
+<div class="formula">
+<div><span class="p">p</span> → <span class="q">q</span></div>
+<div><span class="q">q</span> → <span class="r">r</span></div>
+<div><span class="r">r</span> → <span class="s">s</span></div>
+</div>
+
+<p><strong>What conditional statement can be formed by connecting all three statements?</strong></p>
+
+<details>
+<summary>🎁 Reveal Bonus Answer</summary>
+<div class="answer">
+<h2>✅ p → s</h2>
+
+<div class="formula">
+<span class="p">p</span> →
+<span class="q">q</span> →
+<span class="r">r</span> →
+<span class="s">s</span>
+</div>
+
+<p>💡 Apply the Law of Syllogism twice to connect the first hypothesis to the final conclusion.</p>
+
+<p>🏆 Excellent mathematical reasoning!</p>
+
+</div>
+</details>
+
+</div>
+
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="pink" id="differentiation">
+
+<h2 class="section-title">
+🩷 8. Differentiation / Accommodations
+</h2>
+
+<div class="card green" style="background:#dcfce7;">
+
+<h3>🟢 Students Needing Additional Support</h3>
+
+<ul>
+<li>Provide color-coded hypotheses and conclusions.</li>
+<li>Use arrows to illustrate logical connections.</li>
+<li>Provide partially completed conditional statements.</li>
+<li>Supply vocabulary reference charts.</li>
+<li>Model additional everyday examples.</li>
+<li>Provide sentence starters and guided notes.</li>
+<li>Use answer-reveal buttons for immediate feedback.</li>
+<li>Reduce problem quantity when appropriate without removing essential learning objectives.</li>
+</ul>
+
+</div>
+
+<div class="card blue" style="background:#dbeafe;">
+
+<h3>🔵 On-Level Students</h3>
+
+<ul>
+<li>Identify the appropriate law independently.</li>
+<li>Complete logical chains.</li>
+<li>Evaluate valid and invalid arguments.</li>
+<li>Complete two-column deductive proofs.</li>
+<li>Explain conclusions using mathematical vocabulary.</li>
+</ul>
+
+</div>
+
+<div class="card purple" style="background:#f3e8ff;">
+
+<h3>🟣 Advanced Students</h3>
+
+<ul>
+<li>Connect three or more conditional statements.</li>
+<li>Create original geometric syllogisms.</li>
+<li>Identify errors in complex logical arguments.</li>
+<li>Provide counterexamples to invalid conclusions.</li>
+<li>Compare syllogisms with other forms of deductive reasoning.</li>
+</ul>
+
+</div>
+
+<div class="card red" style="background:#fee2e2;">
+
+<h3>❤️ IEP / 504 Accommodations</h3>
+
+<p>Provide accommodations according to individual student plans.</p>
+
+<ul>
+<li>Extended time</li>
+<li>Read-aloud support</li>
+<li>Chunked instructions</li>
+<li>Graphic organizers</li>
+<li>Frequent comprehension checks</li>
+<li>Small-group instruction</li>
+<li>Alternative response methods</li>
+<li>Additional teacher modeling</li>
+</ul>
+
+</div>
+
+<div class="card pink">
+
+<h3>💻 Virtual Learning Strategies</h3>
+
+<p>Students may demonstrate understanding through classroom chat, interactive polls, verbal explanations, digital whiteboards, or submitted written work.</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="green" id="exit">
+
+<h2 class="section-title">
+🟩 9. Closure &amp; Exit Ticket
+</h2>
+
+<h3>🎄 Let's Wrap Up Our Learning!</h3>
+
+<div class="card blue center" style="background:#dbeafe;">
+<h3>🔵 Law of Detachment</h3>
+<div class="formula">
+<div>p → q</div>
+<div>p is true.</div>
+<hr>
+<div>∴ q is true.</div>
+</div>
+</div>
+
+<div class="card green center" style="background:#dcfce7;">
+<h3>🟢 Law of Syllogism</h3>
+<div class="formula">
+<div>p → q</div>
+<div>q → r</div>
+<hr>
+<div>∴ p → r</div>
+</div>
+</div>
+
+<div style="background:#14532d;color:white;text-align:center;padding:22px;border-radius:12px;">
+
+<h2>🎟️ CHRISTMAS EXIT TICKET 🎟️</h2>
+
+<p style="color:#fde68a;font-size:20px;">
+<strong>5 Questions • 100 Points • 80% Mastery</strong>
+</p>
+
+<p>Each question is worth 20 points.</p>
+
+<p>Complete all questions before checking your answers.</p>
+
+</div>
+
+<div class="card green">
+
+<h3>🎁 Question 1 – 20 Points</h3>
+
+<p>If p → q and p is true, which law allows us to conclude that q is true?</p>
+
+<div class="choice">A. Law of Syllogism</div>
+<div class="choice">B. Law of Detachment</div>
+<div class="choice">C. Reflexive Property</div>
+<div class="choice">D. Symmetric Property</div>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ B. Law of Detachment</strong>
+<p>💡 The hypothesis is true, so the conclusion follows.</p>
+<p>💯 Correct answer: 20 points.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card red">
+
+<h3>⛄ Question 2 – 20 Points</h3>
+
+<p>If p → q and q → r, which conclusion is valid?</p>
+
+<div class="choice">A. r → p</div>
+<div class="choice">B. q → p</div>
+<div class="choice">C. p → r</div>
+<div class="choice">D. r → q</div>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ C. p → r</strong>
+<p>💡 Law of Syllogism.</p>
+<p>💯 Correct answer: 20 points.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card blue">
+
+<h3>❄️ Question 3 – 20 Points</h3>
+
+<p>If a figure is a square, then it is a rectangle.</p>
+<p>If a figure is a rectangle, then its opposite sides are congruent.</p>
+
+<p><strong>Write a valid conclusion.</strong></p>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ If a figure is a square, then its opposite sides are congruent.</strong>
+<p>💡 Law of Syllogism connects the two conditional statements.</p>
+<p>💯 Correct answer: 20 points.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card purple">
+
+<h3>🔔 Question 4 – 20 Points</h3>
+
+<p>If a figure is a square, then it has four sides.</p>
+<p>A figure has four sides.</p>
+<p>Therefore, the figure is a square.</p>
+
+<p><strong>Is this argument valid or invalid?</strong></p>
+
+<div class="choice">A. Valid</div>
+<div class="choice">B. Invalid</div>
+
+<details>
+<summary>🎁 Click to Reveal Answer</summary>
+<div class="answer">
+<strong>✅ B. Invalid</strong>
+<p>💡 A nonsquare rectangle provides a counterexample. Having four sides does not guarantee that a figure is a square.</p>
+<p>💯 Correct answer: 20 points.</p>
+</div>
+</details>
+
+</div>
+
+<div class="card gold">
+
+<h3>⭐ Question 5 – 20 Points</h3>
+
+<p><strong>Complete the missing reason in the two-column deductive proof.</strong></p>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If an angle measures 120°, then it is obtuse.</td>
+<td>1. Given</td>
+</tr>
+<tr>
+<td>2. Angle A measures 120°.</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td>3. Angle A is obtuse.</td>
+<td class="blank">3. ❓ __________</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<details>
+<summary>🎁 Reveal Completed Two-Column Proof</summary>
+<div class="answer">
+
+<h3>✅ Completed Proof</h3>
+
+<div class="table-wrap">
+<table class="proof">
+<thead>
+<tr><th>📝 Statements</th><th>💡 Reasons</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>1. If an angle measures 120°, then it is obtuse.</td>
+<td>1. Given</td>
+</tr>
+<tr>
+<td>2. Angle A measures 120°.</td>
+<td>2. Given</td>
+</tr>
+<tr>
+<td>3. Angle A is obtuse.</td>
+<td class="correct">3. Law of Detachment</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>💡 The hypothesis is satisfied because Angle A measures 120°.</p>
+<p>💯 Correct answer: 20 points.</p>
+
+</div>
+</details>
+
+</div>
+
+<!-- SELF-ASSESSMENT -->
+
+<div class="card green center">
+
+<h3>🏆 How Did You Do?</h3>
+
+<p>Count the number of questions you answered correctly before revealing the answers.</p>
+
+<table>
+<thead>
+<tr><th>Stars</th><th>Correct</th><th>Score</th></tr>
+</thead>
+<tbody>
+<tr style="background:#dcfce7;">
+<td>⭐⭐⭐⭐⭐</td><td>5 Correct</td><td><strong>100%</strong></td>
+</tr>
+<tr style="background:#dbeafe;">
+<td>⭐⭐⭐⭐</td><td>4 Correct</td><td><strong>80%</strong></td>
+</tr>
+<tr style="background:#fef3c7;">
+<td>⭐⭐⭐</td><td>3 Correct</td><td><strong>60%</strong></td>
+</tr>
+<tr style="background:#ffedd5;">
+<td>⭐⭐</td><td>2 Correct</td><td><strong>40%</strong></td>
+</tr>
+<tr style="background:#fee2e2;">
+<td>⭐</td><td>1 Correct</td><td><strong>20%</strong></td>
+</tr>
+<tr>
+<td>❤️</td><td>0 Correct</td><td><strong>0%</strong></td>
+</tr>
+</tbody>
+</table>
+
+<div class="success">
+<strong>🎯 Mastery Goal: 4 out of 5 correct!</strong>
+</div>
+
+</div>
+
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="indigo" id="assessment">
+
+<h2 class="section-title">
+🟫 10. Assessment / Evidence of Learning
+</h2>
+
+<h3>📊 Formative Assessment</h3>
+
+<p>Student understanding will be monitored through:</p>
+
+<ul>
+<li>🔔 Bell Ringer Responses</li>
+<li>💬 Classroom Discussion</li>
+<li>📊 Interactive Polls</li>
+<li>👨‍🏫 Teacher Questioning</li>
+<li>🤝 Guided Practice</li>
+<li>✏️ Independent Practice</li>
+<li>📝 Completion of Deductive Proofs</li>
+<li>🎁 Answer-Reveal Self-Checks</li>
+<li>🎟️ Exit Ticket Results</li>
+</ul>
+
+<h3>🎯 Mastery Expectations</h3>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Performance Level</th>
+<th>Instructional Response</th>
+</tr>
+</thead>
+<tbody>
+
+<tr style="background:#dcfce7;">
+<td><strong>🟢 90–100%</strong></td>
+<td>Advanced Mastery</td>
+<td>Enrichment and extended reasoning</td>
+</tr>
+
+<tr style="background:#dbeafe;">
+<td><strong>🔵 80–89%</strong></td>
+<td>Mastery</td>
+<td>Continue to the next learning objective</td>
+</tr>
+
+<tr style="background:#fef3c7;">
+<td><strong>🟡 70–79%</strong></td>
+<td>Approaching Mastery</td>
+<td>Targeted review and reassessment</td>
+</tr>
+
+<tr style="background:#ffedd5;">
+<td><strong>🟠 60–69%</strong></td>
+<td>Developing Understanding</td>
+<td>Small-group reteaching</td>
+</tr>
+
+<tr style="background:#fee2e2;">
+<td><strong>🔴 Below 60%</strong></td>
+<td>Additional Support Needed</td>
+<td>Intensive support and reassessment</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<div class="card indigo">
+
+<h3>🔄 Reteaching &amp; Reassessment</h3>
+
+<p>Students scoring below <strong>80%</strong> will receive targeted support focusing on:</p>
+
+<ul>
+<li>Identifying hypotheses and conclusions.</li>
+<li>Distinguishing the Law of Detachment from the Law of Syllogism.</li>
+<li>Connecting conditional statements.</li>
+<li>Identifying invalid arguments.</li>
+<li>Writing logically justified conclusions.</li>
+</ul>
+
+<p>Students will have an opportunity to reassess following additional instruction.</p>
+
+</div>
+
+<div class="card purple" style="background:#f3e8ff;">
+
+<h3>✨ MAGIC Instructional Alignment</h3>
+
+<p>⭐ Clear learning objectives and success criteria</p>
+<p>⭐ Explicit teacher modeling</p>
+<p>⭐ Meaningful student engagement</p>
+<p>⭐ Frequent checks for understanding</p>
+<p>⭐ Differentiated instructional support</p>
+<p>⭐ Data-driven instructional decisions</p>
+<p>⭐ Opportunities for mastery and reassessment</p>
+
+</div>
+
+<div class="card indigo">
+
+<h3>📝 Teacher Reflection</h3>
+
+<p>☐ Were students able to distinguish between the two laws?</p>
+<p>☐ Could students independently write a valid syllogism?</p>
+<p>☐ Were students able to recognize invalid conclusions?</p>
+<p>☐ Which students need additional small-group instruction?</p>
+<p>☐ What percentage of students achieved mastery?</p>
+
+</div>
+
+</section>
+
+<!-- CHRISTMAS FOOTER -->
+
+<footer>
+
+<div class="decorations">🎄 ❄️ 🎁 🔔 ⭐ 🔔 🎁 ❄️ 🎄</div>
+
+<h2>🏆 YOUR MATHEMATICAL SUCCESS FORMULA 🏆</h2>
+
+<div class="essential">
+
+<h2 style="color:#14532d;">
+TRUE PREMISES + VALID REASONING = TRUE CONCLUSIONS
+</h2>
+
+</div>
+
+<p style="font-size:22px;">
+🎁 Give Yourself the Gift of Learning! 🎁
+</p>
+
+<p style="color:#fde68a;font-size:20px;">
+<strong>⭐ Make Your Mathematical Reasoning Merry and Bright! ⭐</strong>
+</p>
+
+<p>Think Logically. Reason Carefully. Conclude Confidently.</p>
+
+<h2 style="color:white;">
+🐾 You've Got This, Mountain Lions! 💙💛
+</h2>
+
+<div class="decorations">🎄 ❄️ 🔔 🎁 ⭐ 🎁 🔔 ❄️ 🎄</div>
+
+<p style="color:#fde68a;">
+<strong>Making Spirits Bright, One Math Lesson at a Time!</strong>
+</p>
+
+</footer>
+
+</div>
+
+<a class="top-button" href="#top">⬆ Back to Top</a>
+
+</body>
+</html>
